@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#176b50"><title>FitLife</title>
+<style>
+:root{--g:#176b50;--g2:#e8f4ed;--bg:#f4f7f5;--card:#fff;--ink:#18251f;--muted:#748078;--line:#e5ece7;--orange:#f1a34b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:82px}
+header{background:linear-gradient(135deg,#124334,#23805c);color:#fff;padding:22px 17px 18px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.sub{font-size:12px;color:#d7ebe0}
+main{max-width:760px;margin:auto;padding:13px}.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:11px 0;box-shadow:0 3px 12px #123b2510}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#ffffff1c;border:1px solid #ffffff35;border-radius:12px;padding:9px}.metric b{display:block;font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kpi{background:var(--g2);border-radius:12px;padding:11px}.kpi b{font-size:20px;color:var(--g)}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--g2);color:var(--g);font-weight:650;font-size:14px}
+button.primary{background:var(--g);color:white}button.ghost{background:#f1f4f2;color:#4c5b52}button:active{opacity:.8}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 9px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--g);color:white}
+.meal{border-top:1px solid var(--line);padding:10px 0}.meal:first-of-type{border-top:0}.item{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13px}.item span:last-child{white-space:nowrap;color:#596a60}
+.total{font-weight:750;color:var(--g);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.bar{height:8px;background:#e8eee9;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:#23956a;border-radius:20px}
+label.field{display:block;font-size:13px;color:var(--muted);margin:9px 0 4px}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+.inline{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.check input{width:auto;accent-color:var(--g)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:10}
+.nav button{background:transparent;color:#77847c;padding:5px 2px;font-size:11px;font-weight:600}.nav button.active{color:var(--g)}.nav .ico{font-size:20px;display:block}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:7px 1px;text-align:center;border-radius:9px;background:#f0f4f1;font-size:12px;min-height:43px}.day.done{background:#dff1e6;color:#176b50}.day.today{outline:2px solid #176b50}
+.pill{display:inline-block;background:#eef5f0;color:#286448;border-radius:20px;padding:3px 8px;font-size:11px;margin:2px}
+.smallbtn{padding:7px 9px;font-size:12px}.exercise{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+canvas{width:100%;height:190px;display:block}.warn{background:#fff7e7;color:#72551d;border:1px solid #f0dfb9;border-radius:12px;padding:10px;font-size:12px}
+.photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}.coach{background:#f0f8f2;border:1px solid #d8eadf;border-radius:12px;padding:12px;margin-top:9px}.coach strong{color:#176b50}.metricline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editor-grid .wide{grid-column:1/-1}.custom-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.timer-display{font-size:42px;font-weight:800;letter-spacing:2px;color:var(--g);text-align:center;padding:12px}.muscle-chip{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f4ed;color:#176b50;font-size:12px;margin:3px}.exercise-card{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0}.exercise-card p{margin:5px 0;font-size:13px}.schedule-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.session-progress{height:9px;border-radius:20px;background:#e8eee9;overflow:hidden}.session-progress i{display:block;height:100%;background:#23956a;transition:width .2s}.session-exercise{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.session-exercise.done{opacity:.65}.session-exercise.done b{text-decoration:line-through}.volume-row{display:grid;grid-template-columns:70px 1fr 54px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.volume-track{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden}.volume-track i{display:block;height:100%;background:#25845d;border-radius:20px}.hero-action{width:100%;padding:14px;border-radius:14px;font-size:15px}.set-entry{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:end;margin-top:8px}.set-entry label{font-size:11px;color:var(--muted)}.set-entry input{padding:8px;font-size:13px}.set-log{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}.session-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{background:#f5faf6;border-left:3px solid #25845d;padding:9px 11px;border-radius:8px;margin-top:8px;font-size:12px;color:#53665a}.subbtn{padding:5px 8px;font-size:11px}.detail{display:none;background:#f6faf7;border-radius:10px;padding:10px;margin:5px 0 9px;font-size:12px}.detail.show{display:block}.statrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+@media(min-width:600px){.grid,.kpis{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">FitLife</div><div class="sub">个人减脂增肌管理 · v1.3 智能教练</div></div><div style="font-size:30px">🌿</div></div>
+ <div class="grid" style="margin-top:15px">
+  <div class="metric"><span class="sub">当前体重</span><b id="headWeight">63.0 kg</b></div>
+  <div class="metric"><span class="sub">今日热量目标</span><b id="headCalories">2150 kcal</b></div>
+ </div>
+</header>
+<main>
+<section class="page active" id="diet">
+ <div class="card">
+  <div class="row"><h2>今日饮食</h2><input id="dietDate" type="date" style="width:auto;padding:7px" onchange="renderDiet()"></div>
+  <div class="kpis">
+   <div class="kpi"><span class="muted">已记录热量</span><b id="calNow">0</b><div class="muted">目标 <span id="calGoal">2150</span> kcal</div><div class="bar"><i id="calBar" style="width:0%"></i></div></div>
+   <div class="kpi"><span class="muted">蛋白质</span><b id="proNow">0g</b><div class="muted">目标 120g</div><div class="bar"><i id="proBar" style="width:0%"></i></div></div>
+   <div class="kpi"><span class="muted">碳水</span><b id="carbNow">0g</b><div class="muted">目标 290g</div><div class="bar"><i id="carbBar" style="width:0%"></i></div></div>
+   <div class="kpi"><span class="muted">脂肪</span><b id="fatNow">0g</b><div class="muted">目标 55g</div><div class="bar"><i id="fatBar" style="width:0%"></i></div></div>
+  </div>
+ </div>
+ <div class="card"><div class="row"><h2 id="menuTitle">第1天食谱</h2><span class="muted">7天循环</span></div><div class="tabs" id="dietDays"></div><div class="row" style="margin:8px 0"><label class="muted"><input type="checkbox" id="includeWhey" checked onchange="renderDiet()" style="width:auto"> 将乳清蛋白粉计入营养统计</label></div><div id="mealList"></div><div class="muted">食材称重口径：鸡肉生重；米饭熟重；燕麦干重；蔬菜可食部分。数值为估算，品牌和烹饪会影响结果。</div><div class="hint">点击食材旁的「替换」可换成鸡蛋、豆腐、鱼肉等常见食材，系统会重新计算本餐和当日营养估算。乳清可取消勾选，未购买前不计入。</div></div>
+ <div class="card"><h2>自定义饮食计划</h2>
+ <p class="muted">可在当前日期的餐次中添加食材。营养按内置常见食物估算，添加后会保存到本机，并参与该餐营养统计。</p>
+ <div class="editor-grid">
+  <div><label class="field">添加到餐次</label><select id="customMealSlot"><option value="0">早餐</option><option value="1">午餐</option><option value="2">加餐</option><option value="3">晚餐</option></select></div>
+  <div><label class="field">食材</label><select id="customFood"><option value="chicken">鸡胸肉</option><option value="egg">鸡蛋</option><option value="tofu">北豆腐</option><option value="rice">熟米饭</option><option value="oats">燕麦</option><option value="milk">牛奶</option><option value="soy">无糖豆浆</option><option value="broccoli">西兰花</option><option value="cabbage">白菜</option><option value="tomato">番茄</option><option value="potato">土豆</option><option value="sweet">红薯</option><option value="banana">香蕉</option><option value="apple">苹果</option><option value="whey">乳清蛋白粉</option></select></div>
+  <div><label class="field">重量（g/ml）</label><input id="customFoodGrams" type="number" min="1" value="100"></div>
+  <div><label class="field">食材备注（可选）</label><input id="customFoodNote" placeholder="例如：无糖"></div>
+ </div>
+ <button class="primary" style="margin-top:10px" onclick="addCustomMealItem()">添加到当前日期菜单</button>
+ <div id="customMealItems" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>自定义营养标签</h2><p class="muted">把包装食品营养成分表录入本机。填写“每100g/ml”数据，之后可作为自定义食材加入饮食计划。</p>
+ <div class="editor-grid">
+  <div class="wide"><label class="field">食品名称</label><input id="labelFoodName" placeholder="例如：低脂牛奶/品牌酸奶"></div>
+  <div><label class="field">每100g/ml热量（kcal）</label><input id="labelKcal" type="number" min="0" step=".1"></div>
+  <div><label class="field">蛋白质（g）</label><input id="labelProtein" type="number" min="0" step=".1"></div>
+  <div><label class="field">碳水（g）</label><input id="labelCarbs" type="number" min="0" step=".1"></div>
+  <div><label class="field">脂肪（g）</label><input id="labelFat" type="number" min="0" step=".1"></div>
+  <div><label class="field">每次食用量（g/ml）</label><input id="labelServing" type="number" min="1" value="100"></div>
+ </div>
+ <button class="primary" style="margin-top:10px" onclick="saveNutritionLabel()">保存营养标签</button><div id="nutritionLabelList" style="margin-top:10px"></div></div>
+ <div class="card"><h2>本周采购清单</h2><div id="shopping"></div></div>
+ <div class="card"><h2>食材预算管理</h2><p class="muted">记录当天食材花费；蛋白粉费用单独统计，不计入20～30元日常食材预算。</p><div class="inline"><div><label class="field">食材名称</label><input id="expenseName" placeholder="例如：鸡胸肉"></div><div><label class="field">花费（元）</label><input id="expenseCost" type="number" min="0" step="0.01" placeholder="例如：8.50"></div></div><label class="field">费用类别</label><select id="expenseType"><option value="food">日常食材</option><option value="protein">蛋白粉（单独统计）</option></select><button class="primary" style="margin-top:10px" onclick="addExpense()">记录花费</button><div id="expenseSummary" style="margin-top:12px"></div><div id="expenseList" class="muted" style="margin-top:8px"></div></div>
+ <div class="card"><h2>蛋白粉产品管理</h2><p class="muted">先记录产品标签与购买价格，再比较每25g蛋白质的成本。暂时没买也可以留空；不要只按“混合/三重”名称判断效果。</p>
+ <div class="inline"><div><label class="field">产品名称/品牌</label><input id="wheyName" placeholder="例如：乳清蛋白粉"></div><div><label class="field">整桶价格（元）</label><input id="wheyPrice" type="number" min="0" step=".01" placeholder="例如：199"></div>
+ <div><label class="field">净含量（g）</label><input id="wheyNet" type="number" min="1" placeholder="例如：900"></div><div><label class="field">每份粉量（g）</label><input id="wheyServing" type="number" min="1" value="30"></div>
+ <div><label class="field">每份蛋白质（g）</label><input id="wheyProtein" type="number" min="0" step=".1" placeholder="例如：24"></div><div><label class="field">每份热量（kcal）</label><input id="wheyCalories" type="number" min="0" step="1" placeholder="例如：120"></div></div>
+ <button class="primary" style="margin-top:10px" onclick="addWheyProduct()">保存产品</button><div id="wheyProductList" style="margin-top:12px"></div></div>
+</section>
+<section class="page" id="training">
+ <div class="card"><div class="row"><h2>训练计划</h2><span class="pill">每周安排</span></div><div class="tabs" id="trainDays"></div><div id="workout"></div><div class="hint">点击动作的「动作要点」查看姿势提示和常见错误。训练日志会对比上一次同动作记录，辅助渐进超负荷。</div></div>
+ <div class="card"><div class="row"><h2>训练过程模式</h2><span class="pill">v1.6</span></div>
+ <p class="muted">开始后按今天的训练安排逐项完成。每项可打勾记录，结束训练后会保存本次训练摘要。</p>
+ <button class="primary hero-action" onclick="startTrainingSession()">开始本次训练</button>
+ <div id="activeSessionPanel" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>最近训练场次</h2><div id="sessionHistory" class="muted">完成训练后显示训练摘要。</div></div>
+ <div class="card"><h2>近30天肌群训练量</h2><p class="muted">按训练日志中的重量×组数×次数估算训练总量（kg）；自重、有氧和未填写重量的动作不计入。肌群归类按动作名称关键词估算。</p><div id="muscleVolume"></div></div>
+ <div class="card"><h2>组间休息计时器</h2>
+ <div class="timer-display" id="restTimerDisplay">01:30</div>
+ <div class="row" style="justify-content:center;flex-wrap:wrap">
+  <button class="smallbtn" onclick="setRestTimer(60)">60秒</button><button class="smallbtn" onclick="setRestTimer(90)">90秒</button><button class="smallbtn" onclick="setRestTimer(120)">120秒</button><button class="smallbtn" onclick="setRestTimer(180)">180秒</button>
+ </div>
+ <div class="row" style="justify-content:center;margin-top:10px">
+  <button class="primary" onclick="startRestTimer()">开始</button><button onclick="pauseRestTimer()">暂停</button><button class="ghost" onclick="resetRestTimer()">重置</button>
+ </div><p class="muted" id="timerStatus" style="text-align:center">选择休息时长，组间休息时启动。</p>
+ </div>
+ <div class="card"><h2>动作指导库</h2><p class="muted">按动作名称或肌群搜索，查看目标肌群、动作步骤和常见错误。示范为文字指导，建议首次学习时请教教练确认姿势。</p>
+ <input id="exerciseSearch" placeholder="搜索动作，例如：卧推、深蹲、腹肌" oninput="renderExerciseLibrary()">
+ <div class="tabs" id="muscleFilters" style="margin-top:8px"></div><div id="exerciseLibrary"></div>
+ </div>
+ <div class="card"><h2>本周训练安排</h2><p class="muted">可以勾选计划训练日；实际训练完成仍以训练日志为准。建议每周至少安排1–2天恢复。</p><div id="weeklySchedule"></div><button class="primary" style="margin-top:9px" onclick="saveWeeklySchedule()">保存本周安排</button><div id="scheduleSummary" class="muted" style="margin-top:8px"></div></div>
+ <div class="card"><h2>自定义训练计划</h2>
+ <p class="muted">为当前选中的星期添加动作。自定义动作会保存在本机，并显示在当天训练安排中。</p>
+ <div class="editor-grid">
+  <div class="wide"><label class="field">动作名称</label><input id="customExerciseName" placeholder="例如：坐姿腿屈伸"></div>
+  <div><label class="field">组数</label><input id="customExerciseSets" type="number" min="1" value="3"></div>
+  <div><label class="field">次数/时长</label><input id="customExerciseReps" placeholder="例如：10–12次"></div>
+ </div>
+ <button class="primary" style="margin-top:10px" onclick="addCustomExercise()">添加到本周训练</button>
+ <div id="customExerciseList" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>下次训练建议</h2><div id="trainingCoach" class="coach">记录训练重量、组数和次数后，这里会根据历史记录给出保守的进阶提示。</div></div>
+ <div class="card"><h2>训练记录</h2><div class="inline"><div><label class="field">动作</label><input id="logExercise" placeholder="例如：哑铃卧推"></div><div><label class="field">重量（kg）</label><input id="logWeight" type="number" placeholder="10"></div><div><label class="field">组数</label><input id="logSets" type="number" placeholder="3"></div><div><label class="field">次数</label><input id="logReps" type="number" placeholder="10"></div></div><button class="primary" style="margin-top:10px" onclick="addWorkoutLog()">保存训练记录</button><div id="workoutLogs" class="muted" style="margin-top:10px"></div></div>
+ <div class="card"><h2>提醒设置</h2><div class="inline"><div><label class="field">饮食提醒时间</label><input id="mealReminder" type="time" value="08:00"></div><div><label class="field">训练提醒时间</label><input id="trainReminder" type="time" value="19:00"></div></div><button class="primary" onclick="saveReminders()">保存提醒</button><p class="muted">提醒时间会保存在本机。若要在应用关闭后收到系统通知，请在 Android 系统中允许 FitLife 通知；当前版本提供应用内提醒设置。</p></div>
+</section>
+<section class="page" id="calendar">
+ <div class="card"><div class="row"><h2>打卡日历</h2><input type="month" id="monthPick" style="width:auto" onchange="renderCalendar()"></div><div class="daygrid" id="calendarGrid"></div><p class="muted">绿色代表当天至少完成一项记录。点击日期查看或补记。</p><div id="selectedDay"></div></div>
+ <div class="card"><h2>今日习惯打卡</h2><div id="habitList"></div><button class="primary" onclick="saveHabits()">保存今日打卡</button></div>
+ <div class="card"><h2>饮水记录</h2><div class="row"><b><span id="waterNow">0</span> / 2000 ml</b><div><button class="smallbtn" onclick="addWater(-250)">-250</button> <button class="smallbtn" onclick="addWater(250)">+250ml</button></div></div><div class="bar" style="margin-top:9px"><i id="waterBar" style="width:0%"></i></div></div>
+</section>
+<section class="page" id="profile">
+ <div class="card"><h2>个人资料</h2><div class="inline"><div><label class="field">年龄</label><input id="age" type="number" value="22"></div><div><label class="field">身高（cm）</label><input id="height" type="number" value="172"></div><div><label class="field">当前体重（kg）</label><input id="weight" type="number" step=".1" value="63"></div><div><label class="field">目标体重（kg）</label><input id="targetWeight" type="number" step=".1" value="62"></div><div><label class="field">腰围（cm）</label><input id="waist" type="number" step=".1" placeholder="待测量"></div><div><label class="field">目标腰围（cm）</label><input id="targetWaist" type="number" step=".1" placeholder="可选"></div></div><button class="primary" style="margin-top:10px" onclick="saveProfile()">保存身体数据</button></div>
+ <div class="card"><div class="row"><h2>体重趋势</h2><span class="muted">最近记录</span></div><canvas id="weightChart" width="640" height="260"></canvas><div id="weightHistory" class="muted"></div></div>
+ <div class="card"><h2>新增身体记录</h2><div class="inline"><div><label class="field">体重（kg）</label><input id="newWeight" type="number" step=".1" placeholder="例如 63.0"></div><div><label class="field">腰围（cm）</label><input id="newWaist" type="number" step=".1" placeholder="例如 80"></div></div><button class="primary" style="margin-top:10px" onclick="addBodyRecord()">添加记录</button></div>
+ <div class="card"><h2>身体照片对比</h2><p class="muted">照片只保存在本机浏览器数据中；建议每2～4周在相同光线、距离和姿势下拍摄。</p><label class="field">选择进度照片</label><input id="progressPhoto" type="file" accept="image/*" onchange="savePhoto(event)"><div id="photoGallery"></div></div>
+ <div class="card"><h2>减脂趋势分析</h2><div id="fatLossInsight" class="muted">记录至少两次体重和腰围后，将显示趋势分析。</div></div>
+ <div class="card"><h2>FitLife 智能教练</h2><div id="smartCoach" class="coach">记录至少2～3周的体重、腰围和训练数据后，智能教练会给出趋势建议。不会自动修改你的热量目标。</div><p class="muted">建议仅基于你手动记录的数据，不是医疗诊断。短期体重波动可能来自水分、盐分、睡眠和训练恢复。</p></div>
+ <div class="card"><h2>每周训练报告</h2><div id="weeklyReport" class="muted">完成训练记录后自动统计。</div><button class="primary" style="margin-top:10px" onclick="exportWeeklyReport()">导出本周报告</button></div><div class="card"><h2>月度进度报告</h2><div class="row"><input type="month" id="reportMonth" style="width:auto" onchange="renderMonthlyReport()"></div><div id="monthlyReport"></div></div>
+ <div class="card"><h2>本机数据安全</h2><div class="coach"><strong>本地保存说明</strong><p>FitLife 数据保存在本机应用存储中。请定期导出 JSON 备份；卸载应用、清除应用数据或更换手机前，先完成备份。进度照片会占用较多空间，建议控制照片数量。</p></div><div class="metricline"><span>本机记录条数（估算）</span><b id="localRecordCount">—</b></div><div class="metricline"><span>最近备份提示</span><b id="backupReminderStatus">建议每周备份</b></div><div class="metricline"><span>本机存储占用（估算）</span><b id="storageEstimate">计算中</b></div><button class="smallbtn" style="margin-top:9px" onclick="refreshStorageInfo()">刷新存储信息</button></div>
+ <div class="card"><h2>数据备份与恢复</h2><p class="muted">备份会导出个人资料、打卡、体重、饮食与训练记录。请妥善保管备份文件。</p><div class="row"><button class="primary" onclick="exportData()">导出备份</button><button onclick="document.getElementById('restoreFile').click()">恢复备份</button></div><input id="restoreFile" type="file" accept="application/json,.json" style="display:none" onchange="importData(event)"><p class="muted" id="backupStatus"></p></div>
+ <div class="warn">健康提示：热量与营养目标是估算起点。请根据连续2–3周的体重平均值、腰围、饥饿感和训练表现调整。若有疾病、过敏或特殊饮食限制，应先咨询专业人士。</div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="diet" onclick="go('diet',this)"><span class="ico">🥗</span>饮食</button>
+ <button data-page="training" onclick="go('training',this)"><span class="ico">🏋️</span>训练</button>
+ <button data-page="calendar" onclick="go('calendar',this)"><span class="ico">🗓️</span>打卡</button>
+ <button data-page="profile" onclick="go('profile',this)"><span class="ico">👤</span>我的</button>
+</nav>
+<script>
+const KEY='fitlife_v1';
+const foods={
+ egg:{k:144,p:12.6,c:1.1,f:9.5}, chicken:{k:133,p:24,c:0,f:2.6}, rice:{k:116,p:2.6,c:25.9,f:.3},
+ oats:{k:370,p:13.5,c:61,f:7}, soy:{k:30,p:3,c:1.5,f:1.6}, banana:{k:89,p:1.1,c:22.8,f:.3},
+ apple:{k:52,p:.3,c:13.8,f:.2}, tofu:{k:116,p:12,c:2,f:7}, broccoli:{k:34,p:2.8,c:6.6,f:.4},
+ cabbage:{k:25,p:1.3,c:5.8,f:.1}, tomato:{k:19,p:.9,c:4.2,f:.2}, oil:{k:884,p:0,c:0,f:100},
+ potato:{k:77,p:2,c:17.5,f:.1}, sweet:{k:86,p:1.6,c:20.1,f:.1}, milk:{k:54,p:3,c:5,f:3.2},
+ bread:{k:246,p:9,c:45,f:4}, noodle:{k:350,p:11,c:72,f:1.5}, whey:{k:400,p:80,c:8,f:5}
+};
+function f(name,grams,key,unit='g',kcalOverride=null){let a=foods[key],k=kcalOverride??a.k*grams/100;return {name,grams,unit,k:Math.round(k),p:+(a.p*grams/100).toFixed(1),c:+(a.c*grams/100).toFixed(1),fat:+(a.f*grams/100).toFixed(1)}}
+function meal(name,items){return {name,items}}
+const cycle=[
+[meal('早餐 · 燕麦鸡蛋', [f('燕麦',60,'oats'),f('鸡蛋',100,'egg'),f('无糖豆浆',300,'soy','ml'),f('香蕉',100,'banana')]),meal('午餐 · 鸡胸西兰花饭',[f('鸡胸肉（生重）',120,'chicken'),f('熟米饭',250,'rice'),f('西兰花',150,'broccoli'),f('食用油',5,'oil')]),meal('加餐 · 乳清与苹果',[f('乳清蛋白粉',30,'whey'),f('苹果',150,'apple')]),meal('晚餐 · 豆腐白菜饭',[f('北豆腐',100,'tofu'),f('熟米饭',300,'rice'),f('白菜',200,'cabbage'),f('红薯',250,'sweet'),f('食用油',10,'oil')])],
+[meal('早餐 · 燕麦鸡蛋', [f('燕麦',60,'oats'),f('鸡蛋',100,'egg'),f('无糖豆浆',300,'soy','ml'),f('香蕉',100,'banana')]),meal('午餐 · 鸡肉白菜饭',[f('鸡胸肉（生重）',120,'chicken'),f('熟米饭',200,'rice'),f('白菜',200,'cabbage'),f('食用油',5,'oil')]),meal('加餐 · 乳清与苹果',[f('乳清蛋白粉',30,'whey'),f('苹果',150,'apple')]),meal('晚餐 · 番茄豆腐蛋饭',[f('北豆腐',100,'tofu'),f('熟米饭',300,'rice'),f('鸡蛋',50,'egg'),f('番茄',200,'tomato'),f('红薯',200,'sweet'),f('食用油',10,'oil')])],
+[meal('早餐 · 全麦面包', [f('全麦面包',100,'bread'),f('鸡蛋',100,'egg'),f('牛奶',250,'milk','ml'),f('苹果',100,'apple')]),meal('午餐 · 鸡胸西兰花饭',[f('鸡胸肉（生重）',120,'chicken'),f('熟米饭',250,'rice'),f('西兰花',150,'broccoli'),f('食用油',10,'oil')]),meal('加餐 · 乳清与香蕉',[f('乳清蛋白粉',30,'whey'),f('香蕉',120,'banana')]),meal('晚餐 · 菠菜豆腐饭',[f('北豆腐',100,'tofu'),f('熟米饭',300,'rice'),f('菠菜',200,'broccoli'),f('土豆',200,'potato'),f('食用油',10,'oil')])],
+[meal('早餐 · 番茄鸡肉面',[f('干面条',80,'noodle'),f('鸡蛋',50,'egg'),f('番茄',100,'tomato'),f('鸡胸肉（生重）',50,'chicken'),f('食用油',5,'oil')]),meal('午餐 · 胡萝卜鸡肉饭',[f('鸡胸肉（生重）',120,'chicken'),f('熟米饭',200,'rice'),f('胡萝卜',100,'tomato'),f('白菜',100,'cabbage'),f('食用油',5,'oil')]),meal('加餐 · 乳清与香蕉',[f('乳清蛋白粉',30,'whey'),f('香蕉',150,'banana')]),meal('晚餐 · 菠菜豆腐鸡蛋饭',[f('北豆腐',150,'tofu'),f('熟米饭',300,'rice'),f('鸡蛋',50,'egg'),f('菠菜',150,'broccoli'),f('红薯',200,'sweet'),f('食用油',10,'oil')])],
+[meal('早餐 · 燕麦豆浆',[f('燕麦',50,'oats'),f('鸡蛋',100,'egg'),f('无糖豆浆',300,'soy','ml'),f('苹果',150,'apple')]),meal('午餐 · 青椒鸡胸肉饭',[f('鸡胸肉（生重）',100,'chicken'),f('熟米饭',250,'rice'),f('青椒',100,'tomato'),f('白菜',100,'cabbage'),f('食用油',10,'oil')]),meal('加餐 · 乳清与香蕉',[f('乳清蛋白粉',30,'whey'),f('香蕉',170,'banana')]),meal('晚餐 · 豆腐蛋西兰花饭',[f('北豆腐',100,'tofu'),f('鸡蛋',50,'egg'),f('熟米饭',300,'rice'),f('西兰花',150,'broccoli'),f('红薯',200,'sweet'),f('食用油',10,'oil')])],
+[meal('早餐 · 燕麦牛奶',[f('燕麦',60,'oats'),f('鸡蛋',100,'egg'),f('牛奶',200,'milk','ml'),f('香蕉',100,'banana')]),meal('午餐 · 鸡胸西兰花饭',[f('鸡胸肉（生重）',120,'chicken'),f('熟米饭',250,'rice'),f('西兰花',150,'broccoli'),f('食用油',5,'oil')]),meal('加餐 · 乳清与苹果',[f('乳清蛋白粉',30,'whey'),f('苹果',150,'apple')]),meal('晚餐 · 豆腐白菜蛋饭',[f('北豆腐',100,'tofu'),f('鸡蛋',50,'egg'),f('熟米饭',250,'rice'),f('白菜',200,'cabbage'),f('红薯',250,'sweet'),f('食用油',10,'oil')])],
+[meal('早餐 · 全麦面包豆浆',[f('全麦面包',100,'bread'),f('鸡蛋',100,'egg'),f('无糖豆浆',300,'soy','ml'),f('香蕉',100,'banana')]),meal('午餐 · 番茄鸡胸饭',[f('鸡胸肉（生重）',100,'chicken'),f('熟米饭',250,'rice'),f('番茄',150,'tomato'),f('菠菜',100,'broccoli'),f('食用油',5,'oil')]),meal('加餐 · 乳清与苹果',[f('乳清蛋白粉',30,'whey'),f('苹果',150,'apple')]),meal('晚餐 · 豆腐鸡蛋土豆饭',[f('北豆腐',100,'tofu'),f('鸡蛋',50,'egg'),f('熟米饭',250,'rice'),f('白菜',200,'cabbage'),f('土豆',200,'potato'),f('食用油',5,'oil')])]
+];
+const workouts=[
+{title:'胸部＋三头肌＋腹肌',items:[['哑铃卧推','3组 × 8–12次'],['上斜哑铃卧推','3组 × 8–12次'],['器械推胸','2组 × 10–12次'],['绳索下压','3组 × 10–15次'],['绳索卷腹','3组 × 12–15次']]},
+{title:'有氧＋核心',items:[['跑步机快走','20–25分钟'],['平板支撑','3组 × 30–45秒'],['死虫式','3组 × 10次/侧'],['反向卷腹','3组 × 10–15次']]},
+{title:'背部＋二头肌',items:[['高位下拉','3组 × 8–12次'],['坐姿划船','3组 × 10–12次'],['单臂哑铃划船','2组 × 10次/侧'],['哑铃弯举','3组 × 10–12次']]},
+{title:'恢复日',items:[['轻松步行','20–40分钟'],['肩背与髋部活动','5–10分钟']]},
+{title:'腿部＋肩部',items:[['深蹲或高脚杯深蹲','3组 × 8–12次'],['腿举','3组 × 10–12次'],['腿弯举','3组 × 10–12次'],['哑铃侧平举','3组 × 12–15次'],['哑铃肩推','2组 × 8–12次']]},
+{title:'有氧＋腹肌',items:[['单车或坡度快走','20–30分钟'],['绳索卷腹','3组 × 12–15次'],['反向卷腹','3组 × 10–15次'],['平板支撑','2组 × 30–45秒']]},
+{title:'休息日',items:[['轻松散步','按状态安排'],['睡眠与恢复','保证约8小时']]}
+];
+let state=load();state.expenses??=[];state.body??=[];state.photos??=[];state.wheyProducts??=[];state.customMeals??={};state.customWorkouts??={};state.nutritionLabels??=[];state.weeklySchedule??=[0,1,2,4,5];state.workoutSessions??=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{profile:{age:22,height:172,weight:63,targetWeight:62,waist:'',targetWaist:''},records:{},workouts:[],photos:[],reminders:{meal:'08:00',train:'19:00'},substitutions:{}}}catch(e){return {profile:{age:22,height:172,weight:63,targetWeight:62},records:{},workouts:[],photos:[],reminders:{meal:'08:00',train:'19:00'},substitutions:{}}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('本机存储空间可能不足，尤其是身体照片较多时。请先导出备份并删除不需要的照片。');return false}}
+function dateStr(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayIndex(date){let d=new Date(date+'T12:00:00');return (Math.floor((d-new Date('2026-01-05T12:00:00'))/86400000)%7+7)%7}
+let selectedDiet=dateStr(), selectedTrain=0;
+function go(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='profile')renderProfile();if(id==='calendar')renderCalendar()}
+function getMealItems(day,mi){
+ let items=cycle[day][mi].items.map((x,ii)=>({item:state.substitutions?.[`${day}-${mi}-${ii}`]||x,originalIndex:ii,original:x,custom:false}));
+ let extra=state.customMeals?.[`${day}-${mi}`]||[];
+ extra.forEach((x,ii)=>items.push({item:x,originalIndex:ii,original:x,custom:true}));
+ if(!document.getElementById('includeWhey')?.checked) items=items.filter(x=>!/乳清蛋白粉/.test(x.original.name));
+ return items;
+}
+function renderDiet(){
+ selectedDiet=document.getElementById('dietDate').value||dateStr();let idx=dayIndex(selectedDiet), meals=cycle[idx],rec=state.records[selectedDiet]||{meals:{},water:0};
+ document.getElementById('menuTitle').textContent='第'+(idx+1)+'天食谱';
+ document.getElementById('dietDays').innerHTML=cycle.map((_,i)=>`<button class="${i===idx?'active':''}" onclick="selectDietDay(${i})">第${i+1}天</button>`).join('');
+ let total={k:0,p:0,c:0,f:0},html='';
+ meals.forEach((m,mi)=>{let entries=getMealItems(idx,mi),items=entries.map(e=>e.item);let sums=items.reduce((a,x)=>{a.k+=x.k;a.p+=x.p;a.c+=x.c;a.f+=x.fat;return a},{k:0,p:0,c:0,f:0});let checked=!!rec.meals?.[mi];if(checked){total.k+=sums.k;total.p+=sums.p;total.c+=sums.c;total.f+=sums.f}
+ html+=`<div class="meal"><div class="row"><h3>${m.name}</h3><label style="font-size:12px"><input type="checkbox" ${checked?'checked':''} onchange="toggleMeal(${mi},this.checked)"> 已吃</label></div>`;
+ entries.forEach(e=>{let x=e.item,isWhey=/乳清蛋白粉/.test(e.original.name);html+=`<div class="item"><span>${x.name} ${x.grams}${x.unit}${e.custom?' · 自定义':''}</span><span>${x.k} kcal ${e.custom?'<button class="subbtn" onclick="removeCustomMealItem('+idx+','+mi+','+e.originalIndex+')">删除</button>':(isWhey?'':'<button class="subbtn" onclick="swapIngredient('+idx+','+mi+','+e.originalIndex+')">替换</button>')}</span></div>`});
+ html+=`<div class="muted">约 ${Math.round(sums.p)}g蛋白质 · ${Math.round(sums.c)}g碳水 · ${Math.round(sums.f)}g脂肪 · ${Math.round(sums.k)} kcal</div><div class="hint">${mealCookingTips[mi%mealCookingTips.length]}</div></div>`});
+ document.getElementById('mealList').innerHTML=html+`<div class="total">已打卡摄入估算：${Math.round(total.k)} kcal · 蛋白质 ${Math.round(total.p)}g</div>`;
+ setProgress('cal',total.k,2150);setProgress('pro',total.p,120);setProgress('carb',total.c,290);setProgress('fat',total.f,55);renderCustomMealItems(idx);renderExpenses();
+}
+const mealCookingTips=['燕麦加豆浆煮约5分钟；鸡蛋水煮或少油煎；水果洗净即食。','鸡胸肉切薄片，用盐、黑胡椒腌10分钟；少油煎熟，蔬菜焯水，搭配米饭。','乳清按包装建议用水冲调；暂时不买蛋白粉时，可用鸡蛋、鸡胸肉、牛奶或豆制品补足蛋白质，并重新核算全天摄入。','豆腐和蔬菜切块，少油翻炒或炖煮；主食提前煮好分装冷藏，食用前彻底加热。'];
+const swapOptions=[
+ {label:'鸡胸肉',key:'chicken',name:'鸡胸肉（生重）'}, {label:'鸡蛋',key:'egg',name:'鸡蛋'}, {label:'北豆腐',key:'tofu',name:'北豆腐'},
+ {label:'熟米饭',key:'rice',name:'熟米饭'}, {label:'红薯',key:'sweet',name:'红薯'}, {label:'土豆',key:'potato',name:'土豆'},
+ {label:'西兰花',key:'broccoli',name:'西兰花'}, {label:'白菜',key:'cabbage',name:'白菜'}, {label:'番茄',key:'tomato',name:'番茄'},
+ {label:'苹果',key:'apple',name:'苹果'}, {label:'香蕉',key:'banana',name:'香蕉'}, {label:'燕麦',key:'oats',name:'燕麦'}
+];
+function swapIngredient(day,mi,ii){let base=cycle[day][mi].items[ii],msg='选择替换食材编号：\\n'+swapOptions.map((x,i)=>(i+1)+'. '+x.label).join('\\n');let n=prompt(msg,'1');if(n===null)return;let opt=swapOptions[Number(n)-1];if(!opt)return alert('编号无效');let g=prompt('请输入替换食材克数（当前 '+base.grams+'g）',String(base.grams));if(g===null)return;g=Number(g);if(!Number.isFinite(g)||g<=0||g>2000)return alert('请输入合理的克数');state.substitutions??={};state.substitutions[`${day}-${mi}-${ii}`]=f(opt.name,g,opt.key,base.unit);save();renderDiet();}
+
+const customFoodNames={chicken:'鸡胸肉（生重）',egg:'鸡蛋',tofu:'北豆腐',rice:'熟米饭',oats:'燕麦',milk:'牛奶',soy:'无糖豆浆',broccoli:'西兰花',cabbage:'白菜',tomato:'番茄',potato:'土豆',sweet:'红薯',banana:'香蕉',apple:'苹果',whey:'乳清蛋白粉'};
+function addCustomMealItem(){
+ let day=dayIndex(selectedDiet),mi=+document.getElementById('customMealSlot').value,key=document.getElementById('customFood').value,g=+document.getElementById('customFoodGrams').value,note=document.getElementById('customFoodNote').value.trim();
+ if(!(g>0)||g>2000)return alert('请输入1～2000之间的合理重量');
+ let unit=['milk','soy'].includes(key)?'ml':'g',name=customFoodNames[key]+(note?'（'+note+'）':'');
+ let item=f(name,g,key,unit);
+ state.customMeals??={};state.customMeals[`${day}-${mi}`]??=[];state.customMeals[`${day}-${mi}`].push(item);save();document.getElementById('customFoodNote').value='';renderDiet();
+}
+function removeCustomMealItem(day,mi,ii){let a=state.customMeals?.[`${day}-${mi}`]||[];if(ii<0||ii>=a.length)return;a.splice(ii,1);save();renderDiet()}
+function renderCustomMealItems(day){
+ let el=document.getElementById('customMealItems');if(!el)return;
+ let rows=[];for(let mi=0;mi<4;mi++){(state.customMeals?.[`${day}-${mi}`]||[]).forEach(x=>rows.push(`<div class="custom-item"><span>${['早餐','午餐','加餐','晚餐'][mi]} · ${escapeHTML(x.name)} ${x.grams}${x.unit}</span><b>${x.k} kcal</b></div>`))}
+ el.innerHTML=rows.length?'<b class="muted">当前日期自定义食材</b>'+rows.join(''):'<p class="muted">当前日期还没有添加自定义食材。</p>';
+}
+
+function setProgress(id,v,t){document.getElementById(id+'Now').textContent=id==='cal'?Math.round(v):Math.round(v)+'g';document.getElementById(id+'Bar').style.width=Math.min(100,v/t*100)+'%';if(id==='cal')document.getElementById('calGoal').textContent=t}
+function selectDietDay(i){let d=new Date(selectedDiet+'T12:00:00');let current=dayIndex(selectedDiet);d.setDate(d.getDate()+i-current);document.getElementById('dietDate').value=dateStr(d);renderDiet()}
+function toggleMeal(i,v){state.records[selectedDiet]??={meals:{},habits:[],water:0};state.records[selectedDiet].meals[i]=v;save();renderDiet();renderCalendar()}
+const exerciseTips={
+ '哑铃卧推':'动作要点：肩胛轻轻向后收紧，脚踩稳地面；哑铃缓慢下降至胸侧，再平稳推起。常见错误：耸肩、手腕过度后折、下放过快。',
+ '上斜哑铃卧推':'动作要点：靠背约30度，肩胛稳定，哑铃沿胸上方轨迹推起。常见错误：靠背角度过高、腰部过度反弓。',
+ '器械推胸':'动作要点：把手与胸部中段大致齐平，推起时不要锁死肘关节。常见错误：肩膀向前顶、借助惯性。',
+ '绳索下压':'动作要点：肘部贴近身体，前臂向下伸展，回程控制速度。常见错误：身体大幅前倾或肘部来回移动。',
+ '绳索卷腹':'动作要点：用腹部卷曲胸廓向骨盆靠近，髋部尽量固定。常见错误：只用手臂拉绳、臀部向后坐。',
+ '跑步机快走':'动作要点：保持能说短句但略喘的强度，步幅自然。常见错误：扶着把手承重、速度过快导致姿势变形。',
+ '平板支撑':'动作要点：头、背、骨盆保持一条线，收紧腹部和臀部。常见错误：塌腰、抬臀、憋气。',
+ '死虫式':'动作要点：腰背轻贴地面，对侧手脚缓慢伸展，保持躯干稳定。常见错误：腰部拱起、动作过快。',
+ '反向卷腹':'动作要点：膝盖向胸部靠近时轻微卷起骨盆，慢慢还原。常见错误：用摆腿惯性甩动。',
+ '高位下拉':'动作要点：胸口自然抬起，肘部向身体两侧下拉至上胸附近。常见错误：大幅后仰、用手臂硬拉。',
+ '坐姿划船':'动作要点：先稳定躯干，再将肘部向后拉，肩胛自然后收。常见错误：身体前后摇摆、耸肩。',
+ '单臂哑铃划船':'动作要点：一手支撑，背部保持中立，肘部向髋部方向拉。常见错误：躯干旋转借力。',
+ '哑铃弯举':'动作要点：上臂贴近身体，屈肘举起并控制下放。常见错误：身体后仰甩动、肘部前移。',
+ '深蹲或高脚杯深蹲':'动作要点：脚掌稳定，膝盖沿脚尖方向移动，保持躯干稳定。常见错误：膝盖明显内扣、脚跟抬起。',
+ '腿举':'动作要点：下放到腰背仍贴靠垫的位置，再平稳推起。常见错误：膝关节锁死、下放过深导致骨盆卷起。',
+ '腿弯举':'动作要点：髋部贴稳垫子，控制屈膝和回程。常见错误：快速甩动重量。',
+ '哑铃侧平举':'动作要点：肘部微屈，手臂向身体两侧抬至肩高附近。常见错误：耸肩、摆动借力。',
+ '哑铃肩推':'动作要点：收紧核心，哑铃从肩旁垂直推起，避免腰部过度反弓。常见错误：肋骨外翻、动作幅度失控。',
+ '单车或坡度快走':'动作要点：保持稳定中等强度，呼吸加快但仍可短句交流。常见错误：一开始强度过高。',
+ '轻松步行':'动作要点：自然摆臂、舒适步频，以恢复为目的。常见错误：把恢复日也走成高强度训练。',
+ '肩背与髋部活动':'动作要点：在无痛范围内缓慢活动，不追求极限幅度。常见错误：弹震式拉伸或忍痛硬压。',
+ '睡眠与恢复':'动作要点：尽量保持规律作息，保证足够睡眠。'
+};
+function renderTraining(){
+ document.getElementById('trainDays').innerHTML=workouts.map((w,i)=>`<button class="${i===selectedTrain?'active':''}" onclick="selectedTrain=${i};renderTraining()">${['周一','周二','周三','周四','周五','周六','周日'][i]}</button>`).join('');
+ let w=workouts[selectedTrain],custom=state.customWorkouts?.[selectedTrain]||[],allItems=[...w.items,...custom.map(x=>[x.name,x.prescription])];
+ document.getElementById('workout').innerHTML=`<h3>${w.title}</h3>`+allItems.map((x,i)=>`<div class="exercise"><div><b>${escapeHTML(x[0])}</b><div class="muted">${escapeHTML(x[1])}</div><div class="detail" id="tip-${i}">${escapeHTML(exerciseTips[x[0]]||'保持动作稳定，控制离心阶段；如出现疼痛请停止。动作不熟时先用轻重量练习。')}</div><button class="subbtn" onclick="document.getElementById('tip-${i}').classList.toggle('show')">动作要点</button>${i>=w.items.length?`<button class="subbtn" onclick="removeCustomExercise(${selectedTrain},${i-w.items.length})">删除自定义动作</button>`:''}</div><span class="pill">动作${i+1}</span></div>`).join('')+`<p class="muted">力量训练先热身5–10分钟；动作不熟时先用轻重量，保留1–3次余力。渐进超负荷建议：当所有工作组都达到次数区间上限且动作稳定，下次再小幅加重约2–5%；不要为了加重量牺牲动作质量。出现尖锐疼痛应停止动作。</p>`;
+ renderCustomExerciseList();renderWorkoutLogs();renderTrainingCoach();renderExerciseLibrary();renderWeeklySchedule();paintRestTimer();renderActiveSession();renderMuscleVolume();renderSessionHistory()
+}
+function addCustomExercise(){
+ let name=document.getElementById('customExerciseName').value.trim(),sets=+document.getElementById('customExerciseSets').value||3,reps=document.getElementById('customExerciseReps').value.trim()||'8–12次';
+ if(!name)return alert('请填写动作名称');if(sets<1||sets>10)return alert('组数请填写1～10');
+ state.customWorkouts??={};state.nutritionLabels??=[];state.weeklySchedule??=[0,1,2,4,5];state.workoutSessions??=[];state.customWorkouts[selectedTrain]??=[];
+ if(state.customWorkouts[selectedTrain].some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('当天已经有同名动作');
+ state.customWorkouts[selectedTrain].push({name,prescription:`${sets}组 × ${reps}`});save();document.getElementById('customExerciseName').value='';renderTraining()
+}
+function removeCustomExercise(day,index){let a=state.customWorkouts?.[day]||[];if(index<0||index>=a.length)return;if(!confirm('删除这个自定义训练动作？'))return;a.splice(index,1);save();renderTraining()}
+function renderCustomExerciseList(){let el=document.getElementById('customExerciseList');if(!el)return;let a=state.customWorkouts?.[selectedTrain]||[];el.innerHTML=a.length?'<b class="muted">本日自定义动作</b>'+a.map(x=>`<div class="custom-item"><span>${escapeHTML(x.name)} · ${escapeHTML(x.prescription)}</span><span class="pill">已保存</span></div>`).join(''):'<p class="muted">当前星期没有自定义动作。</p>'}
+function addWorkoutLog(){let name=document.getElementById('logExercise').value.trim();if(!name)return alert('请填写动作名称');let weight=+document.getElementById('logWeight').value||0,sets=+document.getElementById('logSets').value||0,reps=+document.getElementById('logReps').value||0;let previous=[...state.workouts].reverse().find(x=>x.name.toLowerCase()===name.toLowerCase());let note='';if(previous){if(weight>previous.weight)note=`重量较上次增加 ${(weight-previous.weight).toFixed(1)}kg`;else if(weight===previous.weight&&reps>previous.reps)note=`同重量次数增加 ${reps-previous.reps} 次`;else if(weight===previous.weight&&reps===previous.reps&&sets>previous.sets)note=`同重量同次数增加 ${sets-previous.sets} 组`;else note='保持当前重量，优先把动作做标准，再逐步增加次数或重量';}else note='已建立该动作的首次记录，下次可据此比较。';state.workouts.push({date:dateStr(),name,weight,sets,reps,note});save();renderWorkoutLogs();renderTrainingCoach();alert(note);['logExercise','logWeight','logSets','logReps'].forEach(id=>document.getElementById(id).value='')}
+function renderWorkoutLogs(){let a=state.workouts.slice(-8).reverse();document.getElementById('workoutLogs').innerHTML=a.length?a.map(x=>`${x.date} · ${x.name} · ${x.weight}kg · ${x.sets}组×${x.reps}次${x.note?'<br><span class="hint">'+x.note+'</span>':''}`).join('<br>'):'暂无训练记录'}
+function saveReminders(){state.reminders={meal:document.getElementById('mealReminder').value,train:document.getElementById('trainReminder').value};save();if(window.AndroidBridge){let [mh,mm]=state.reminders.meal.split(':').map(Number),[th,tm]=state.reminders.train.split(':').map(Number);AndroidBridge.scheduleReminder('饮食提醒','记得按计划吃饭并补充蛋白质',mh,mm,101);AndroidBridge.scheduleReminder('训练提醒','今天的训练计划准备好了吗？',th,tm,102)}alert('提醒时间已保存。请允许系统通知以接收提醒。')}
+const habits=['完成饮食计划','完成训练或主动恢复','达到蛋白质目标','喝水达到目标','上下班步行或完成日常活动','睡眠约8小时'];
+function renderCalendar(){let month=document.getElementById('monthPick').value||dateStr().slice(0,7);document.getElementById('monthPick').value=month;let [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,count=new Date(y,m,0).getDate(),html=['一','二','三','四','五','六','日'].map(x=>`<div class="muted" style="text-align:center">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let d=1;d<=count;d++){let s=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,r=state.records[s]||{},done=(r.habits||[]).length>0||Object.values(r.meals||{}).some(Boolean);html+=`<div class="day ${done?'done':''} ${s===dateStr()?'today':''}" onclick="selectCalendarDay('${s}')">${d}${done?' ✓':''}</div>`}document.getElementById('calendarGrid').innerHTML=html;document.getElementById('selectedDay').innerHTML='选择某一天查看记录。';renderHabits()}
+function selectCalendarDay(s){let r=state.records[s]||{},mealDone=Object.entries(r.meals||{}).filter(([k,v])=>v).map(([k])=>cycle[dayIndex(s)][+k]?.name||'餐次'),logs=state.workouts.filter(x=>x.date===s),body=(state.body||[]).filter(x=>x.date===s);let h=(r.habits||[]).map(i=>habits[i]).join('、')||'无';document.getElementById('selectedDay').innerHTML=`<div class="card" style="margin:10px 0 0;background:#f8fbf9"><b>${s}</b><div class="statrow"><span>饮食打卡</span><b>${mealDone.length}餐</b></div><div class="statrow"><span>习惯完成</span><b>${(r.habits||[]).length}/${habits.length}</b></div><div class="statrow"><span>饮水</span><b>${r.water||0}ml</b></div><div class="statrow"><span>完成习惯</span><b>${h}</b></div><p class="muted">已完成餐次：${mealDone.join('、')||'无'}</p><p class="muted">训练：${logs.map(x=>x.name+' '+x.weight+'kg × '+x.sets+'组 × '+x.reps+'次').join('<br>')||'无训练日志'}</p><p class="muted">身体数据：${body.map(x=>'体重 '+(x.weight??'—')+'kg，腰围 '+(x.waist??'—')+'cm').join('；')||'无'}</p></div>`}
+function renderHabits(){let r=state.records[dateStr()]||{habits:[],water:0};document.getElementById('habitList').innerHTML=habits.map((h,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${(r.habits||[]).includes(i)?'checked':''}>${h}</label>`).join('');document.getElementById('waterNow').textContent=r.water||0;document.getElementById('waterBar').style.width=Math.min(100,(r.water||0)/2000*100)+'%'}
+function saveHabits(){let a=[...document.querySelectorAll('[data-habit]:checked')].map(x=>+x.dataset.habit);state.records[dateStr()]??={meals:{},water:0};state.records[dateStr()].habits=a;save();renderCalendar();alert('今日打卡已保存')}
+function addWater(n){state.records[dateStr()]??={meals:{},habits:[],water:0};state.records[dateStr()].water=Math.max(0,(state.records[dateStr()].water||0)+n);save();renderHabits()}
+function saveProfile(){state.profile={age:+document.getElementById('age').value||22,height:+document.getElementById('height').value||172,weight:+document.getElementById('weight').value||63,targetWeight:+document.getElementById('targetWeight').value||62,waist:document.getElementById('waist').value,targetWaist:document.getElementById('targetWaist').value};save();document.getElementById('headWeight').textContent=state.profile.weight.toFixed(1)+' kg';alert('个人资料已保存')}
+function addBodyRecord(){let w=+document.getElementById('newWeight').value||null,wa=+document.getElementById('newWaist').value||null;if(!w&&!wa)return alert('请至少填写体重或腰围');state.body??=[];state.body.push({date:dateStr(),weight:w,waist:wa});if(w){state.profile.weight=w;document.getElementById('weight').value=w}if(wa){state.profile.waist=wa;document.getElementById('waist').value=wa}save();document.getElementById('newWeight').value='';document.getElementById('newWaist').value='';renderProfile()}
+function renderProfile(){let p=state.profile;document.getElementById('age').value=p.age;document.getElementById('height').value=p.height;document.getElementById('weight').value=p.weight;document.getElementById('targetWeight').value=p.targetWeight;document.getElementById('waist').value=p.waist||'';document.getElementById('targetWaist').value=p.targetWaist||'';document.getElementById('headWeight').textContent=(+p.weight).toFixed(1)+' kg';let a=state.body||[];drawChart(a);document.getElementById('weightHistory').innerHTML=a.slice(-8).reverse().map(x=>`${x.date} · ${x.weight??'—'}kg · 腰围 ${x.waist??'—'}cm`).join('<br>')||'还没有历史记录';let recent=state.workouts.filter(x=>new Date(x.date+'T23:59:59')>=new Date(Date.now()-7*86400000));let days=Object.keys(state.records).filter(k=>k.startsWith(dateStr().slice(0,7))&&((state.records[k].habits||[]).length>0)).length;renderFatLossInsight();renderSmartCoach();renderLocalStorageStatus();renderNutritionLabels();renderMuscleVolume();document.getElementById('weeklyReport').innerHTML=`<div class="statrow"><span>近7天训练日志</span><b>${recent.length}条</b></div><div class="statrow"><span>近7天训练天数</span><b>${new Set(recent.map(x=>x.date)).size}天</b></div><div class="statrow"><span>本月习惯打卡天数</span><b>${days}天</b></div><div class="statrow"><span>本周训练动作</span><b>${[...new Set(recent.map(x=>x.name))].join('、')||'暂无'}</b></div>`;document.getElementById('photoGallery').innerHTML=(state.photos||[]).map((x,i)=>`<div class="muted">${x.date}<img class="photo" src="${x.data}"><button class="smallbtn" onclick="deletePhoto(${i})">删除照片</button></div>`).join('');if(!document.getElementById('reportMonth').value)document.getElementById('reportMonth').value=dateStr().slice(0,7);renderMonthlyReport();renderWheyProducts();}
+function renderMonthlyReport(){let month=document.getElementById('reportMonth').value||dateStr().slice(0,7),logs=state.workouts.filter(x=>x.date.startsWith(month)),days=[...new Set(logs.map(x=>x.date))].length,records=Object.entries(state.records).filter(([d])=>d.startsWith(month)),habitDays=records.filter(([d,r])=>(r.habits||[]).length>0).length,body=(state.body||[]).filter(x=>x.date.startsWith(month)),first=body.find(x=>x.weight),last=[...body].reverse().find(x=>x.weight),firstWaist=body.find(x=>x.waist),lastWaist=[...body].reverse().find(x=>x.waist),wd=first&&last?+(last.weight-first.weight).toFixed(1):null,wa=firstWaist&&lastWaist?+(lastWaist.waist-firstWaist.waist).toFixed(1):null;document.getElementById('monthlyReport').innerHTML=`<div class="statrow"><span>训练次数（有日志日期）</span><b>${days}天</b></div><div class="statrow"><span>训练动作记录</span><b>${logs.length}条</b></div><div class="statrow"><span>习惯打卡天数</span><b>${habitDays}天</b></div><div class="statrow"><span>体重变化</span><b>${wd===null?'数据不足':(wd>0?'+':'')+wd+'kg'}</b></div><div class="statrow"><span>腰围变化</span><b>${wa===null?'数据不足':(wa>0?'+':'')+wa+'cm'}</b></div><p class="muted">比较的是本月首条和末条记录，不代表体脂变化；建议固定在早晨、如厕后测量，并观察周平均趋势。</p>`;}
+function drawChart(a){let c=document.getElementById('weightChart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let vals=a.filter(x=>x.weight).slice(-10);if(vals.length<2){ctx.fillStyle='#748078';ctx.font='20px sans-serif';ctx.fillText('记录至少两次体重后显示趋势',120,130);return}let min=Math.min(...vals.map(x=>x.weight))-0.5,max=Math.max(...vals.map(x=>x.weight))+0.5;ctx.strokeStyle='#dce7df';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(45,20);ctx.lineTo(45,220);ctx.lineTo(615,220);ctx.stroke();ctx.strokeStyle='#20875d';ctx.lineWidth=4;ctx.beginPath();vals.forEach((x,i)=>{let px=50+i*560/(vals.length-1),py=210-(x.weight-min)/(max-min)*170;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();vals.forEach((x,i)=>{let px=50+i*560/(vals.length-1),py=210-(x.weight-min)/(max-min)*170;ctx.fillStyle='#20875d';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()})}
+function savePhoto(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let cv=document.createElement('canvas'),scale=Math.min(1,900/img.width);cv.width=img.width*scale;cv.height=img.height*scale;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);state.photos??=[];state.photos.push({date:dateStr(),data:cv.toDataURL('image/jpeg',.72)});save();renderProfile()};img.src=reader.result};reader.readAsDataURL(file)}
+function deletePhoto(i){if(confirm('确定删除这张照片吗？')){state.photos.splice(i,1);save();renderProfile()}}
+function exportData(){let data=JSON.stringify({app:'FitLife',version:1,exportedAt:new Date().toISOString(),state},null,2);if(window.AndroidBridge){AndroidBridge.exportBackup(data)}else{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=url;a.download='FitLife-backup-'+dateStr()+'.json';a.click();URL.revokeObjectURL(url)}}
+function importData(e){let file=e.target.files[0];if(!file)return;if(file.size>25*1024*1024){alert('备份文件超过25MB，请确认文件来源或减少照片后重新备份');e.target.value='';return}let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj.state||!obj.state.profile||typeof obj.state.records!=='object'||!Array.isArray(obj.state.workouts))throw Error('schema');let incoming=obj.state;if(!confirm('恢复备份会覆盖当前 FitLife 数据。建议先导出当前数据作为保险。确定继续吗？'))return;let previous=state;state=incoming;try{save();renderAll();document.getElementById('backupStatus').textContent='恢复成功：'+(obj.exportedAt||'备份文件')}catch(err){state=previous;throw err}}catch(err){alert('文件格式不正确或数据结构不兼容，未能恢复')}finally{e.target.value=''}};r.readAsText(file)}
+
+function exportWeeklyReport(){
+ let since=new Date();since.setDate(since.getDate()-6);since.setHours(0,0,0,0);
+ let logs=(state.workouts||[]).filter(x=>new Date(x.date+'T23:59:59')>=since);
+ let body=(state.body||[]).filter(x=>new Date(x.date+'T23:59:59')>=since);
+ let days=Object.keys(state.records||{}).filter(k=>new Date(k+'T23:59:59')>=since);
+ let lines=[['FitLife本周报告','值'],['报告日期',dateStr()],['训练日志条数',logs.length],['有记录的日期数',days.length],['最近体重',body.filter(x=>x.weight).slice(-1)[0]?.weight??'暂无'],['最近腰围',body.filter(x=>x.waist).slice(-1)[0]?.waist??'暂无'],[],['训练日期','动作','重量kg','组数','次数']];
+ logs.forEach(x=>lines.push([x.date,x.name,x.weight,x.sets,x.reps]));
+ let csv='\\ufeff'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');
+ let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='FitLife-周报-'+dateStr()+'.csv';a.click();URL.revokeObjectURL(url);
+}
+
+
+// v1.5: rest timer, searchable movement library, weekly schedule and package nutrition labels.
+let restTimerSeconds=90,restTimerRemaining=90,restTimerHandle=null;
+function fmtTimer(v){return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
+function paintRestTimer(){let el=document.getElementById('restTimerDisplay');if(el)el.textContent=fmtTimer(restTimerRemaining)}
+function setRestTimer(v){pauseRestTimer();restTimerSeconds=v;restTimerRemaining=v;paintRestTimer();document.getElementById('timerStatus').textContent='已设置'+v+'秒休息时间'}
+function startRestTimer(){if(restTimerHandle)return;if(restTimerRemaining<=0)restTimerRemaining=restTimerSeconds;document.getElementById('timerStatus').textContent='计时中，专注恢复呼吸';restTimerHandle=setInterval(()=>{restTimerRemaining--;paintRestTimer();if(restTimerRemaining<=0){pauseRestTimer();document.getElementById('timerStatus').textContent='休息结束，可以准备下一组';if(navigator.vibrate)navigator.vibrate([250,120,250]);}},1000)}
+function pauseRestTimer(){if(restTimerHandle){clearInterval(restTimerHandle);restTimerHandle=null}let el=document.getElementById('timerStatus');if(el&&restTimerRemaining>0)el.textContent='计时已暂停'}
+function resetRestTimer(){pauseRestTimer();restTimerRemaining=restTimerSeconds;paintRestTimer();document.getElementById('timerStatus').textContent='计时已重置'}
+const movementLibrary=[
+ {name:'哑铃卧推',muscle:'胸部',secondary:'三头肌、前三角肌',steps:'肩胛稳定并轻收；双脚踩稳；哑铃缓慢下放至胸侧，再平稳推起。',errors:'耸肩、手腕折弯、下放过深或弹起。'},
+ {name:'上斜哑铃卧推',muscle:'上胸',secondary:'三头肌、前三角肌',steps:'靠背约15–30度；肩胛稳定；哑铃沿胸上方轨迹推起。',errors:'靠背过陡、腰部过度反弓。'},
+ {name:'高位下拉',muscle:'背阔肌',secondary:'肱二头肌',steps:'胸口自然抬起；肘部向下并靠近身体；控制回程。',errors:'大幅后仰、耸肩、用惯性猛拉。'},
+ {name:'坐姿划船',muscle:'背部',secondary:'菱形肌、肱二头肌',steps:'躯干稳定；肘部向后拉；肩胛自然后收，再慢慢伸展。',errors:'身体前后摇摆、耸肩、含胸。'},
+ {name:'高脚杯深蹲',muscle:'股四头肌',secondary:'臀大肌、核心',steps:'哑铃贴近胸前；脚掌稳定；屈髋屈膝下蹲，膝盖跟随脚尖方向。',errors:'膝盖内扣、脚跟抬起、腰背失去稳定。'},
+ {name:'罗马尼亚硬拉',muscle:'腘绳肌',secondary:'臀大肌、竖脊肌',steps:'膝微屈；髋部向后推；负重贴近腿部下放，感受大腿后侧拉伸。',errors:'弯腰弓背、把动作做成深蹲、负重离身体太远。'},
+ {name:'哑铃侧平举',muscle:'肩部中束',secondary:'斜方肌',steps:'肘部微屈；沿身体两侧抬起至肩高附近；缓慢下放。',errors:'耸肩、甩动借力、抬得过高。'},
+ {name:'哑铃弯举',muscle:'肱二头肌',secondary:'前臂屈肌',steps:'上臂贴近身体；屈肘举起；控制下放。',errors:'身体后仰、肘部前移、甩动重量。'},
+ {name:'绳索下压',muscle:'肱三头肌',secondary:'前臂',steps:'肘部靠近身体；向下伸展前臂；回程控制。',errors:'肘部大幅移动、肩部代偿。'},
+ {name:'平板支撑',muscle:'核心',secondary:'腹横肌、臀部',steps:'肘部在肩下；头背骨盆保持一线；持续呼吸并收紧腹部。',errors:'塌腰、抬臀、憋气。'},
+ {name:'反向卷腹',muscle:'腹直肌',secondary:'髋屈肌',steps:'仰卧屈膝；轻轻卷起骨盆靠近胸部；缓慢还原。',errors:'摆腿借力、用惯性甩动。'},
+ {name:'死虫式',muscle:'核心',secondary:'腹横肌',steps:'仰卧保持腰背稳定；对侧手脚缓慢伸展；左右交替。',errors:'腰部拱起、动作过快。'}
+];
+let selectedMuscle='全部';
+function renderExerciseLibrary(){
+ let q=(document.getElementById('exerciseSearch')?.value||'').trim().toLowerCase(),muscles=['全部',...new Set(movementLibrary.map(x=>x.muscle))];
+ let filter=document.getElementById('muscleFilters');if(filter)filter.innerHTML=muscles.map(m=>`<button class="${selectedMuscle===m?'active':''}" onclick="selectedMuscle='${m}';renderExerciseLibrary()">${m}</button>`).join('');
+ let found=movementLibrary.filter(x=>(selectedMuscle==='全部'||x.muscle===selectedMuscle)&&[x.name,x.muscle,x.secondary].join(' ').toLowerCase().includes(q));
+ let el=document.getElementById('exerciseLibrary');if(el)el.innerHTML=found.length?found.map(x=>`<div class="exercise-card"><div class="row"><b>${x.name}</b><span class="muscle-chip">${x.muscle}</span></div><p class="muted">辅助肌群：${x.secondary}</p><p><b>动作步骤：</b>${x.steps}</p><p><b>常见错误：</b>${x.errors}</p></div>`).join(''):'<p class="muted">没有找到匹配动作。</p>';
+}
+function renderWeeklySchedule(){
+ let el=document.getElementById('weeklySchedule');if(!el)return;
+ let names=['周一','周二','周三','周四','周五','周六','周日'],schedule=state.weeklySchedule||[0,1,2,4,5];
+ el.innerHTML=names.map((n,i)=>`<label class="schedule-row"><input type="checkbox" data-schedule="${i}" ${schedule.includes(i)?'checked':''} style="width:auto"> <b>${n}</b><span class="muted">${workouts[i].title}</span></label>`).join('');
+ let sum=document.getElementById('scheduleSummary');if(sum)sum.textContent='已安排 '+schedule.length+' 天训练/活动。请确保恢复日充足，不必为了完成打卡而带疲劳训练。';
+}
+function saveWeeklySchedule(){state.weeklySchedule=[...document.querySelectorAll('[data-schedule]:checked')].map(x=>+x.dataset.schedule);save();renderWeeklySchedule();alert('本周训练安排已保存')}
+function saveNutritionLabel(){
+ let name=document.getElementById('labelFoodName').value.trim(),k=+document.getElementById('labelKcal').value,p=+document.getElementById('labelProtein').value,c=+document.getElementById('labelCarbs').value,fat=+document.getElementById('labelFat').value,serv=+document.getElementById('labelServing').value;
+ if(!name||![k,p,c,fat,serv].every(Number.isFinite)||k<0||p<0||c<0||fat<0||serv<=0)return alert('请完整填写名称、热量、三大营养素和食用量');
+ if(p>100||c>100||fat>100)return alert('每100g/ml的营养素克数不能超过100');
+ state.nutritionLabels??=[];state.nutritionLabels.push({id:Date.now(),name,k,p,c,fat,serv,date:dateStr()});save();renderNutritionLabels();
+ ['labelFoodName','labelKcal','labelProtein','labelCarbs','labelFat'].forEach(id=>document.getElementById(id).value='');document.getElementById('labelServing').value='100';
+}
+function renderNutritionLabels(){
+ let el=document.getElementById('nutritionLabelList');if(!el)return;let a=state.nutritionLabels||[];
+ el.innerHTML=a.length?a.map(x=>`<div class="custom-item"><span><b>${escapeHTML(x.name)}</b><br><span class="muted">${x.k}kcal · P${x.p}g C${x.c}g F${x.fat}g /100g</span></span><button class="smallbtn" onclick="addLabelToMeal(${x.id})">加入菜单</button><button class="smallbtn" onclick="deleteNutritionLabel(${x.id})">删除</button></div>`).join(''):'<p class="muted">还没有保存包装营养标签。</p>';
+}
+function addLabelToMeal(id){
+ let x=(state.nutritionLabels||[]).find(a=>a.id===id);if(!x)return;
+ let grams=+prompt('请输入本次食用量（g/ml）',String(x.serv));if(!Number.isFinite(grams)||grams<=0||grams>2000)return;
+ let mi=+document.getElementById('customMealSlot').value,day=dayIndex(selectedDiet),item={name:x.name,grams,unit:'g',k:Math.round(x.k*grams/100),p:+(x.p*grams/100).toFixed(1),c:+(x.c*grams/100).toFixed(1),fat:+(x.fat*grams/100).toFixed(1)};
+ state.customMeals??={};state.customMeals[`${day}-${mi}`]??=[];state.customMeals[`${day}-${mi}`].push(item);save();renderDiet();alert('已加入当前日期的'+['早餐','午餐','加餐','晚餐'][mi]);
+}
+function deleteNutritionLabel(id){state.nutritionLabels=(state.nutritionLabels||[]).filter(x=>x.id!==id);save();renderNutritionLabels()}
+function renderLocalStorageStatus(){
+ let count=Object.keys(state.records||{}).length+(state.workouts||[]).length+(state.body||[]).length+(state.expenses||[]).length+(state.photos||[]).length;
+ let el=document.getElementById('localRecordCount');if(el)el.textContent=count+'条记录';
+ refreshStorageInfo();
+}
+function refreshStorageInfo(){
+ let el=document.getElementById('storageEstimate');if(!el)return;
+ try{let bytes=new Blob([JSON.stringify(state)]).size;el.textContent=bytes>1024*1024?(bytes/1024/1024).toFixed(2)+' MB':(bytes/1024).toFixed(1)+' KB'}catch(e){el.textContent='暂不可用'}
+}
+
+
+// v1.6 training session workflow and 30-day muscle volume analytics.
+function sessionExercisesForDay(day){
+ let base=workouts[day],custom=state.customWorkouts?.[day]||[];
+ return [...base.items.map(x=>({name:x[0],prescription:x[1],done:false})),...custom.map(x=>({name:x.name,prescription:x.prescription,done:false}))];
+}
+function startTrainingSession(){
+ if(state.activeSession&&!state.activeSession.finished){
+   if(!confirm('已有一场未结束的训练。继续这场训练吗？'))return;
+   renderActiveSession();return;
+ }
+ let items=sessionExercisesForDay(selectedTrain);
+ state.activeSession={date:dateStr(),day:selectedTrain,title:workouts[selectedTrain].title,startedAt:new Date().toISOString(),exercises:items,finished:false};
+ save();renderActiveSession();document.getElementById('activeSessionPanel')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderActiveSession(){
+ let el=document.getElementById('activeSessionPanel');if(!el)return;
+ let x=state.activeSession;
+ if(!x||x.finished){el.innerHTML='<p class="muted">当前没有进行中的训练。点击上方按钮开始今天的训练。</p>';return}
+ let done=x.exercises.filter(a=>a.done).length,total=x.exercises.length,pct=total?Math.round(done/total*100):0;
+ el.innerHTML=`<div class="coach"><div class="row"><b>${escapeHTML(x.title)}</b><span class="pill">${done}/${total}项完成</span></div><div class="session-progress" style="margin:10px 0"><i style="width:${pct}%"></i></div>${x.exercises.map((a,i)=>{a.setsLogged??=[];return `<div class="session-exercise ${a.done?'done':''}" style="display:block"><div class="row"><div><b>${escapeHTML(a.name)}</b><div class="muted">${escapeHTML(a.prescription)}</div></div><button class="${a.done?'ghost':'smallbtn'}" onclick="toggleSessionExercise(${i})">${a.done?'已完成':'标记完成'}</button></div><div class="set-entry"><div><label>本组重量（kg）</label><input id="sessionWeight-${i}" type="number" min="0" step=".5" placeholder="例如 20"></div><div><label>本组次数</label><input id="sessionReps-${i}" type="number" min="1" step="1" placeholder="例如 10"></div><button class="smallbtn" onclick="logSessionSet(${i})">记录本组</button></div><div class="set-log">${a.setsLogged.length?a.setsLogged.map((z,j)=>`第${j+1}组：${z.weight}kg × ${z.reps}次`).join('　·　'):'还没有记录组数据'}</div></div>`}).join('')}<div class="session-actions"><button class="ghost" onclick="cancelTrainingSession()">取消本次</button><button class="primary" onclick="finishTrainingSession()">结束并保存</button></div><p class="muted">每组分别记录实际重量和次数。若动作以自重或时间计量，可将重量填0，次数栏填写次数；疼痛或明显不适时停止训练。</p></div>`;
+}
+function logSessionSet(i){
+ let x=state.activeSession,a=x?.exercises?.[i];if(!a)return;
+ let weight=Number(document.getElementById(`sessionWeight-${i}`).value),reps=Number(document.getElementById(`sessionReps-${i}`).value);
+ if(!Number.isFinite(weight)||weight<0||!Number.isInteger(reps)||reps<1||reps>1000)return alert('请填写有效重量（可填0）和1～1000次');
+ a.setsLogged??=[];a.setsLogged.push({weight:+weight.toFixed(2),reps,at:new Date().toISOString()});a.done=true;
+ state.workouts??=[];state.workouts.push({date:x.date,name:a.name,weight:+weight.toFixed(2),sets:1,reps,note:'训练过程模式逐组记录'});
+ save();renderActiveSession();renderWorkoutLogs();renderTrainingCoach();renderMuscleVolume();
+}
+function toggleSessionExercise(i){
+ let x=state.activeSession;if(!x||!x.exercises[i])return;x.exercises[i].done=!x.exercises[i].done;save();renderActiveSession();
+}
+function cancelTrainingSession(){
+ if(!state.activeSession||!confirm('取消本次训练？未完成的勾选不会计入训练历史。'))return;
+ state.activeSession=null;save();renderActiveSession();
+}
+function finishTrainingSession(){
+ let x=state.activeSession;if(!x)return;
+ let done=x.exercises.filter(a=>a.done).length,totalSets=x.exercises.reduce((n,a)=>n+(a.setsLogged||[]).length,0),volume=x.exercises.reduce((n,a)=>n+(a.setsLogged||[]).reduce((m,z)=>m+z.weight*z.reps,0),0);
+ if(!confirm(`本次完成 ${done}/${x.exercises.length} 项，记录 ${totalSets} 组，估算负重总量 ${Math.round(volume)}kg。保存训练摘要？`))return;
+ x.finished=true;x.finishedAt=new Date().toISOString();x.completed=done;x.totalSets=totalSets;x.volume=volume;
+ state.workoutSessions??=[];state.workoutSessions.push({...x});
+ state.activeSession=null;save();renderActiveSession();renderMuscleVolume();renderSessionHistory();renderProfile();
+ alert('本次训练摘要已保存。重量和次数请继续在训练记录中填写，便于分析力量变化。');
+}
+function muscleForExercise(name){
+ let n=String(name||'').toLowerCase();
+ if(/卧推|推胸|夹胸|俯卧撑/.test(n))return '胸部';
+ if(/下拉|划船|引体|硬拉/.test(n))return '背部';
+ if(/深蹲|腿举|腿弯|腿屈|弓步/.test(n))return '腿臀';
+ if(/侧平举|肩推|飞鸟/.test(n))return '肩部';
+ if(/弯举/.test(n))return '手臂';
+ if(/下压|臂屈伸/.test(n))return '手臂';
+ if(/卷腹|平板|死虫|举腿/.test(n))return '核心';
+ return '其他';
+}
+function renderSessionHistory(){
+ let el=document.getElementById('sessionHistory');if(!el)return;
+ let a=(state.workoutSessions||[]).slice(-6).reverse();
+ el.innerHTML=a.length?a.map(x=>`<div class="metricline"><span>${x.date} · ${escapeHTML(x.title||'训练')}</span><b>${x.completed||0}/${(x.exercises||[]).length}项 · ${x.totalSets||0}组</b></div>`).join(''):'<p class="muted">完成训练后显示训练摘要。</p>';
+}
+function renderMuscleVolume(){
+ let el=document.getElementById('muscleVolume');if(!el)return;
+ let since=new Date();since.setDate(since.getDate()-29);since.setHours(0,0,0,0);
+ let logs=(state.workouts||[]).filter(x=>new Date(x.date+'T23:59:59')>=since&&x.weight>0&&x.sets>0&&x.reps>0);
+ let totals={};logs.forEach(x=>{let m=muscleForExercise(x.name);totals[m]=(totals[m]||0)+x.weight*x.sets*x.reps});
+ let entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...entries.map(x=>x[1]));
+ el.innerHTML=entries.length?entries.map(([name,val])=>`<div class="volume-row"><b>${name}</b><div class="volume-track"><i style="width:${Math.max(2,val/max*100)}%"></i></div><span>${Math.round(val).toLocaleString()}kg</span></div>`).join(''):`<p class="muted">近30天还没有足够的负重训练日志。记录动作重量、组数和次数后，这里会显示估算训练量。</p>`;
+}
+
+function renderAll(){renderDiet();renderTraining();renderCalendar();renderProfile();renderExpenses();renderWheyProducts();renderTrainingCoach();renderCustomExerciseList();renderExerciseLibrary();renderWeeklySchedule();renderNutritionLabels();renderLocalStorageStatus();renderActiveSession();renderMuscleVolume();renderSessionHistory();renderSessionHistory()}
+
+function addExpense(){let name=document.getElementById('expenseName').value.trim(),cost=+document.getElementById('expenseCost').value,type=document.getElementById('expenseType').value;if(!name||!(cost>0))return alert('请填写食材名称和有效金额');state.expenses??=[];state.expenses.push({date:dateStr(),name,cost:+cost.toFixed(2),type});save();document.getElementById('expenseName').value='';document.getElementById('expenseCost').value='';renderExpenses()}
+function renderExpenses(){let a=state.expenses||[],today=a.filter(x=>x.date===dateStr()),food=today.filter(x=>x.type==='food').reduce((s,x)=>s+x.cost,0),protein=today.filter(x=>x.type==='protein').reduce((s,x)=>s+x.cost,0),month=dateStr().slice(0,7),monthFood=a.filter(x=>x.date.startsWith(month)&&x.type==='food').reduce((s,x)=>s+x.cost,0),over=food>30;document.getElementById('expenseSummary').innerHTML=`<div class="kpis"><div class="kpi"><span class="muted">今日普通食材</span><b>${food.toFixed(2)}元</b><div class="muted">目标20～30元</div></div><div class="kpi"><span class="muted">今日蛋白粉</span><b>${protein.toFixed(2)}元</b><div class="muted">单独统计</div></div></div><p class="${over?'warn':'muted'}" style="margin-top:8px">${over?'今天普通食材支出超过30元，可考虑批量采购或调整食材。':'今天普通食材支出在预算参考范围内（不足20元也无需为了花完预算而购买）。'} 本月普通食材累计：${monthFood.toFixed(2)}元。</p>`;document.getElementById('expenseList').innerHTML=today.length?today.map(x=>`${x.name} · ${x.cost.toFixed(2)}元 · ${x.type==='protein'?'蛋白粉':'普通食材'} <button class="smallbtn" onclick="removeExpense(${(state.expenses||[]).indexOf(x)})">删除</button>`).join('<br>'):'今天还没有花费记录。'}
+function removeExpense(i){state.expenses.splice(i,1);save();renderExpenses()}
+
+function addWheyProduct(){
+ let name=document.getElementById('wheyName').value.trim(),price=+document.getElementById('wheyPrice').value,net=+document.getElementById('wheyNet').value,serving=+document.getElementById('wheyServing').value,protein=+document.getElementById('wheyProtein').value,cal=+document.getElementById('wheyCalories').value;
+ if(!name||!(price>0)||!(net>0)||!(serving>0)||!(protein>0)||!(cal>=0))return alert('请填写产品名、价格、净含量、每份粉量、蛋白质和热量');
+ if(serving>net||protein>serving)return alert('请检查份量：每份粉量不能大于整桶净含量，蛋白质不能大于粉末重量');
+ state.wheyProducts??=[];state.customMeals??={};state.customWorkouts??={};state.nutritionLabels??=[];state.weeklySchedule??=[0,1,2,4,5];state.workoutSessions??=[];state.wheyProducts.push({id:Date.now(),name,price,net,serving,protein,cal,date:dateStr()});save();
+ ['wheyName','wheyPrice','wheyNet','wheyProtein','wheyCalories'].forEach(id=>document.getElementById(id).value='');document.getElementById('wheyServing').value='30';renderWheyProducts();
+}
+function renderWheyProducts(){
+ let list=state.wheyProducts||[],el=document.getElementById('wheyProductList');if(!el)return;
+ if(!list.length){el.innerHTML='<p class="muted">还没有保存蛋白粉产品。购买前可比较营养标签、价格和每25g蛋白质成本。</p>';return}
+ el.innerHTML=list.map(x=>{let servings=x.net/x.serving,cost=x.price/servings,cost25=x.price/(x.net*x.protein/x.serving/25);return `<div class="card" style="margin:8px 0;background:#f8fbf9"><div class="row"><b>${escapeHTML(x.name)}</b><button class="smallbtn" onclick="deleteWheyProduct(${x.id})">删除</button></div><div class="metricline"><span>每份 ${x.serving}g 粉</span><b>${x.protein}g 蛋白质 · ${x.cal} kcal</b></div><div class="metricline"><span>整桶价格 / 净含量</span><b>${x.price.toFixed(2)}元 / ${x.net}g</b></div><div class="metricline"><span>每份成本</span><b>${cost.toFixed(2)}元</b></div><div class="metricline"><span>每25g蛋白质成本</span><b>${cost25.toFixed(2)}元</b></div><p class="muted">按你填写的产品标签计算；未验证品牌真伪或产品质量。比较时优先看可靠检测、配料表、蛋白质含量和自身耐受。</p></div>`}).join('');
+}
+function deleteWheyProduct(id){if(!confirm('删除这条蛋白粉产品记录？'))return;state.wheyProducts=(state.wheyProducts||[]).filter(x=>x.id!==id);save();renderWheyProducts()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderTrainingCoach(){
+ let el=document.getElementById('trainingCoach');if(!el)return;
+ let logs=state.workouts||[];if(!logs.length){el.textContent='还没有训练日志。先记录一个动作的重量、组数和次数，之后就能比较进步。';return}
+ let last=logs[logs.length-1],prev=[...logs.slice(0,-1)].reverse().find(x=>x.name.toLowerCase()===last.name.toLowerCase());
+ let msg=`最近记录：${escapeHTML(last.name)}，${last.weight}kg，${last.sets}组×${last.reps}次。`;
+ if(!prev){el.innerHTML=`${msg}<p>这是该动作的首次记录。下次优先保持动作标准，尝试在相同重量下增加1次，或先稳定完成当前组数。</p>`;return}
+ let improved=last.weight>prev.weight||(last.weight===prev.weight&&(last.reps>prev.reps||last.sets>prev.sets));
+ let advice=improved?'相比上一次已有进步。下次不必急着继续加重，先确认所有工作组动作稳定、无痛。':'建议先保持当前重量，争取每组增加1次或改善动作控制；达到计划次数上限且动作稳定后，再小幅增加约2～5%。';
+ el.innerHTML=`${msg}<p class="muted">上次：${prev.weight}kg，${prev.sets}组×${prev.reps}次。</p><p>${advice}</p>`;
+}
+function renderSmartCoach(){
+ let el=document.getElementById('smartCoach');if(!el)return;
+ let records=(state.body||[]).filter(x=>x.weight||x.waist).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ if(records.length<2){el.innerHTML='<strong>数据还不够</strong><p>至少记录两次体重；最好连续记录2～3周，并每周测一次腰围。现在不建议根据猜测调整热量。</p>';return}
+ let first=records[0],last=records[records.length-1],days=Math.max(1,(new Date(last.date+'T12:00:00')-new Date(first.date+'T12:00:00'))/86400000);
+ if(days<14){el.innerHTML='<strong>继续收集数据</strong><p>目前记录跨度约'+Math.round(days)+'天。建议等满14～21天再判断趋势，避免把短期水分变化误判为脂肪变化。</p>';return}
+ let lines=[],weightRate=null,waistDelta=null;
+ if(first.weight&&last.weight){weightRate=(last.weight-first.weight)/(days/7);lines.push('体重周变化：'+(weightRate>0?'+':'')+weightRate.toFixed(2)+'kg/周')}
+ if(first.waist&&last.waist){waistDelta=last.waist-first.waist;lines.push('腰围变化：'+(waistDelta>0?'+':'')+waistDelta.toFixed(1)+'cm')}
+ let recentLogs=(state.workouts||[]).filter(x=>new Date(x.date+'T23:59:59')>=new Date(Date.now()-14*86400000));
+ let advice='目前趋势不明确。保持饮食和训练记录，再观察1～2周。';
+ if(weightRate!==null&&waistDelta!==null&&weightRate<-.05&&waistDelta<-.3)advice='体重和腰围都在下降。若力量、睡眠和精神状态正常，建议维持当前安排，不必进一步压低热量。';
+ else if(weightRate!==null&&Math.abs(weightRate)<.1&&waistDelta!==null&&waistDelta<-.3)advice='体重基本稳定但腰围下降，可能正在改善身体组成。继续保持，不要只追求体重下降。';
+ else if(weightRate!==null&&weightRate<-.5)advice='体重下降偏快。若连续出现疲劳、训练表现下降或饥饿明显，可考虑每日增加约100～150 kcal，并观察恢复情况。';
+ else if(weightRate!==null&&weightRate>+.15&&waistDelta!==null&&waistDelta>+.5)advice='体重和腰围都上升。先核对称重时间、外卖/零食和食材记录是否完整；若持续2～3周，再考虑小幅调整摄入或活动量。';
+ else if(weightRate!==null&&Math.abs(weightRate)<.1&&days>=21&&waistDelta!==null&&Math.abs(waistDelta)<.5)advice='至少3周体重和腰围都基本不变。先检查执行一致性；若确实稳定，可选择每日减少约100 kcal或增加少量步行，先只改一项。';
+ el.innerHTML=`<strong>趋势观察</strong><p>${lines.join(' · ')||'已有身体记录'}</p><p>${advice}</p><p class="muted">近14天训练日志：${recentLogs.length}条。以上是规则型提示，不会自动修改目标；若出现持续疲劳、疼痛或身体不适，请优先休息并寻求专业建议。</p>`;
+}
+
+function renderFatLossInsight(){let a=(state.body||[]).filter(x=>x.weight||x.waist).slice().sort((x,y)=>x.date.localeCompare(y.date));if(a.length<2){document.getElementById('fatLossInsight').textContent='建议每周在相近时间、起床如厕后测量体重；腰围每周测一次。至少记录两次后显示趋势。';return}let first=a[0],last=a[a.length-1],parts=[];if(first.weight&&last.weight)parts.push(`体重变化 ${((last.weight-first.weight)>0?'+':'')+(last.weight-first.weight).toFixed(1)} kg`);if(first.waist&&last.waist)parts.push(`腰围变化 ${((last.waist-first.waist)>0?'+':'')+(last.waist-first.waist).toFixed(1)} cm`);let days=Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/86400000)),advice='继续观察，不要根据单日波动调整饮食。';if(first.weight&&last.weight){let rate=(last.weight-first.weight)/(days/7);if(rate<-.7)advice='体重下降较快；若力量、精神或恢复变差，可适当增加摄入。';else if(rate>-.1&&rate<.1&&days>=21)advice='体重基本稳定；结合腰围和训练表现判断，若腰围也无变化，可小幅调整每日热量。';else if(rate<0)advice='体重缓慢下降；若训练表现稳定，可以继续观察。';else advice='体重有上升趋势，先核对称重条件和饮食记录，再观察一到两周。'}document.getElementById('fatLossInsight').innerHTML=`<b>${parts.join(' · ')||'已有身体记录'}</b><p>${advice}</p><span class="muted">比较区间：${first.date} 至 ${last.date}（${days}天）。体重受水分、盐分、睡眠和训练影响；建议比较周平均值，而非单日数值。</span>`}
+function init(){document.getElementById('dietDate').value=dateStr();document.getElementById('monthPick').value=dateStr().slice(0,7);document.getElementById('reportMonth').value=dateStr().slice(0,7);mealReminder.value=state.reminders?.meal||'08:00';trainReminder.value=state.reminders?.train||'19:00';document.getElementById('shopping').innerHTML=['鸡胸肉 0.8–1.2kg（按循环菜单分装冷冻）','鸡蛋 12–16个','北豆腐 700–900g','大米 约1kg（生重，依熟饭量调整）','燕麦 250–350g','当季蔬菜约2kg','红薯/土豆约1–1.5kg','香蕉、苹果各约5–7份','无糖豆浆/牛奶按早餐安排'].map(x=>`<label class="check"><input type="checkbox">${x}</label>`).join('');renderAll();renderWheyProducts();renderTrainingCoach()}
+init();
+</script></body></html>
